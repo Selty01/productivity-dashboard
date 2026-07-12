@@ -52,7 +52,7 @@ function parseActivity(page: NotionPage): Activity {
     name,
     date: startDate,
     endDate,
-    category: categorizeActivity(name) || 'Other',
+    category: categorizeActivity(name),
     duration: durationMinutes,
     status,
     completed,

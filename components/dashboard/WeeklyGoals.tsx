@@ -17,8 +17,9 @@ export default function WeeklyGoals({ activities }: WeeklyGoalsProps) {
     return date >= weekAgo && date <= now;
   });
 
-  const totalHours = weekActivities.reduce((sum, a) => sum + a.duration / 60, 0);
-  const activeDays = new Set(weekActivities.map(a => a.date.split('T')[0])).size;
+  const productiveActivities = weekActivities.filter(a => a.category !== 'Other');
+  const totalHours = productiveActivities.reduce((sum, a) => sum + a.duration / 60, 0);
+  const activeDays = new Set(productiveActivities.map(a => a.date.split('T')[0])).size;
 
   const categoryStats = weekActivities.reduce((acc, a) => {
     if (a.category !== 'Other') {

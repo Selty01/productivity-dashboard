@@ -50,8 +50,10 @@ export default function Home() {
 
       setActivities(processedActivities);
 
+      const mappings = localStorage.getItem('category_mappings');
+      const customMappings = mappings ? JSON.parse(mappings) : {};
       const uncategorized = processedActivities.find(
-        (a: Activity) => a.category === 'Other' && !localStorage.getItem('category_mappings')
+        (a: Activity) => a.category === 'Other' && !customMappings[a.name.toLowerCase()]
       );
       if (uncategorized) {
         setPendingActivity(uncategorized);

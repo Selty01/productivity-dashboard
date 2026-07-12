@@ -12,7 +12,9 @@ export default function TodayResults({ activities }: TodayResultsProps) {
   const today = new Date().toISOString().split('T')[0];
   const todayActivities = activities.filter(a => a.date.split('T')[0] === today);
 
-  const totalMinutes = todayActivities.reduce((sum, a) => sum + a.duration, 0);
+  const totalMinutes = todayActivities
+    .filter(a => a.category !== 'Other')
+    .reduce((sum, a) => sum + a.duration, 0);
   const totalHours = (totalMinutes / 60).toFixed(1);
 
   const categoryBreakdown = todayActivities.reduce((acc, a) => {
@@ -66,7 +68,7 @@ export default function TodayResults({ activities }: TodayResultsProps) {
       {todayActivities.length > 0 && (
         <div className="mt-6 space-y-2">
           <h4 className="text-[#94a3b8] text-sm uppercase tracking-wider mb-3">Активности сегодня</h4>
-          {todayActivities.map((activity) => (
+          {todayActivities.filter(a => a.category !== 'Other').map((activity) => (
             <div key={activity.id} className="flex items-center justify-between bg-[#0f172a] rounded-lg p-3 border border-[#1e293b]">
               <div className="flex items-center gap-3">
                 <span className="text-lg">{CATEGORY_ICONS[activity.category]}</span>

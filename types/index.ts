@@ -104,7 +104,7 @@ export function saveCustomMapping(name: string, category: ActivityCategory): voi
   localStorage.setItem('category_mappings', JSON.stringify(mappings));
 }
 
-export function categorizeActivity(name: string): ActivityCategory | null {
+export function categorizeActivity(name: string): ActivityCategory {
   const lower = name.toLowerCase();
   const customMappings = loadCustomMappings();
 
@@ -121,5 +121,5 @@ export function categorizeActivity(name: string): ActivityCategory | null {
     }
   }
 
-  return null;
+  return 'Other';
 }
