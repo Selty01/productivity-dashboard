@@ -22,7 +22,9 @@ export default function StreakSection({ streak, recordStreak }: StreakSectionPro
         <span className="text-3xl">🔥</span>
         <div>
           <h3 className="text-slate-400 text-sm uppercase tracking-wider">Стрик</h3>
-          <p className="text-white text-2xl font-bold">Три дня подряд — продолжай в том же духе!</p>
+          <p className="text-white text-2xl font-bold">
+            {streak > 0 ? `${streak} ${streak === 1 ? 'день' : 'дней'} подряд — продолжай!` : 'Начни стрик сегодня!'}
+          </p>
         </div>
       </div>
 
