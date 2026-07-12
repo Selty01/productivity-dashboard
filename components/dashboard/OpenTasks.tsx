@@ -88,10 +88,12 @@ export default function OpenTasks() {
 
   const handleDelete = async (task: UnifiedTask) => {
     if (!confirm(`Удалить "${task.name}"?`)) return;
-    if (task.source === 'razbor') return;
     setDeleting(task.id);
     try {
-      const res = await fetch(`/api/activities/${task.id}`, { method: 'DELETE' });
+      const endpoint = task.source === 'razbor'
+        ? `/api/razbory/${task.id}`
+        : `/api/activities/${task.id}`;
+      const res = await fetch(endpoint, { method: 'DELETE' });
       if (res.ok) {
         setTasks(prev => prev.filter(t => t.id !== task.id));
       }

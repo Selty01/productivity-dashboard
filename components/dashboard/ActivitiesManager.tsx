@@ -75,7 +75,10 @@ export default function ActivitiesManager({ onRefresh }: ActivitiesManagerProps)
     if (!confirm(`Удалить "${activity.name}"?`)) return;
     setDeleting(activity.id);
     try {
-      await fetch(`/api/activities/${activity.id}`, { method: 'DELETE' });
+      const endpoint = activity.source === 'razbor'
+        ? `/api/razbory/${activity.id}`
+        : `/api/activities/${activity.id}`;
+      await fetch(endpoint, { method: 'DELETE' });
       setActivities(prev => prev.filter(a => a.id !== activity.id));
       onRefresh?.();
     } catch (err) {
