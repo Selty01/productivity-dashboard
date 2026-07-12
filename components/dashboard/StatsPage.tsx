@@ -49,14 +49,35 @@ export default function StatsPage() {
   useEffect(() => {
     const load = async () => {
       try {
-        const res = await fetch('/api/activities?all=true');
-        if (!res.ok) throw new Error('Failed');
-        const data = await res.json();
-        const mappings = loadCustomMappings();
-        const processed = data.map((a: Activity) => ({
-          ...a,
-          category: categorizeActivity(a.name),
-        }));
+        const [actRes, razRes] = await Promise.all([
+          fetch('/api/activities?all=true'),
+          fetch('/api/razbory'),
+        ]);
+        const actData = actRes.ok ? await actRes.json() : [];
+        const razData = razRes.ok ? await razRes.json() : [];
+
+        const processed: Activity[] = [
+          ...actData.map((a: Activity) => ({
+            ...a,
+            category: categorizeActivity(a.name),
+            source: 'activity' as const,
+          })),
+          ...razData.map((r: { id: string; name: string; date: string; endDate?: string; completed: boolean; youtubeUrl?: string; type?: string }) => ({
+            id: r.id,
+            name: r.name,
+            date: r.date,
+            endDate: r.endDate,
+            category: categorizeActivity(r.name) || 'Study',
+            duration: r.endDate
+              ? Math.round((new Date(r.endDate).getTime() - new Date(r.date).getTime()) / 60000)
+              : 60,
+            status: r.completed ? 'Done' : 'Not started',
+            completed: r.completed,
+            source: 'razbor' as const,
+            youtubeUrl: r.youtubeUrl,
+            razborType: r.type,
+          })),
+        ];
         setActivities(processed);
       } catch (err) {
         console.error('Failed to load stats:', err);

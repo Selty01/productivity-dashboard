@@ -9,6 +9,9 @@ export interface Activity {
   duration: number;
   status: 'Not started' | 'In progress' | 'Done';
   completed: boolean;
+  source?: 'activity' | 'razbor';
+  youtubeUrl?: string;
+  razborType?: string;
 }
 
 export interface TimerState {

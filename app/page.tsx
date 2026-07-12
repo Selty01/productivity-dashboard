@@ -28,9 +28,10 @@ export default function Home() {
       setLoading(true);
       setError(null);
 
-      const [statsRes, activitiesRes] = await Promise.all([
+      const [statsRes, activitiesRes, razboryRes] = await Promise.all([
         fetch('/api/stats'),
         fetch('/api/activities'),
+        fetch('/api/razbory'),
       ]);
 
       if (!statsRes.ok || !activitiesRes.ok) {
@@ -38,14 +39,33 @@ export default function Home() {
       }
 
       const statsData = await statsRes.json();
-      const activitiesData = await activitiesRes.json();
+      const activitiesData = activitiesRes.ok ? await activitiesRes.json() : [];
+      const razboryData = razboryRes.ok ? await razboryRes.json() : [];
 
       setGamification(statsData.gamification);
 
-      const processedActivities = activitiesData.map((a: Activity) => {
-        const fixed = categorizeActivity(a.name);
-        return { ...a, category: fixed };
-      });
+      const processedActivities: Activity[] = [
+        ...activitiesData.map((a: Activity) => ({
+          ...a,
+          category: categorizeActivity(a.name),
+          source: 'activity' as const,
+        })),
+        ...razboryData.map((r: { id: string; name: string; date: string; endDate?: string; completed: boolean; youtubeUrl?: string; type?: string }) => ({
+          id: r.id,
+          name: r.name,
+          date: r.date,
+          endDate: r.endDate,
+          category: categorizeActivity(r.name) || 'Study',
+          duration: r.endDate
+            ? Math.round((new Date(r.endDate).getTime() - new Date(r.date).getTime()) / 60000)
+            : 60,
+          status: r.completed ? 'Done' : 'Not started',
+          completed: r.completed,
+          source: 'razbor' as const,
+          youtubeUrl: r.youtubeUrl,
+          razborType: r.type,
+        })),
+      ];
 
       setActivities(processedActivities);
 
