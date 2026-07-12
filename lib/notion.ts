@@ -191,3 +191,34 @@ export async function deleteActivity(pageId: string): Promise<boolean> {
     return false;
   }
 }
+
+export async function completeActivity(pageId: string): Promise<boolean> {
+  if (!NOTION_API_KEY) {
+    return false;
+  }
+
+  try {
+    const response = await fetch(
+      `https://api.notion.com/v1/pages/${pageId}`,
+      {
+        method: 'PATCH',
+        headers: {
+          'Authorization': `Bearer ${NOTION_API_KEY}`,
+          'Notion-Version': NOTION_API_VERSION,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          properties: {
+            Checkbox: { checkbox: true },
+            Status: { status: { name: 'Done' } },
+          },
+        }),
+      }
+    );
+
+    return response.ok;
+  } catch (error) {
+    console.error('Failed to complete activity:', error);
+    return false;
+  }
+}
