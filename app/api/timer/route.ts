@@ -22,6 +22,8 @@ export async function POST(request: Request) {
         category,
         duration: durationMinutes,
         date: new Date(startTime).toISOString(),
+        status: 'Done',
+        completed: true,
       });
 
       return NextResponse.json({ activity, duration: durationMinutes });
