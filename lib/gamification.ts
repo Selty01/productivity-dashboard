@@ -145,3 +145,30 @@ export function calculateWeeklyStats(activities: Activity[]): {
     dailyData,
   };
 }
+
+export function getProductivityLevel(minutes: number, category: ActivityCategory): string {
+  if (category === 'Python' || category === 'Reading') {
+    if (minutes >= 60) return 'excellent';
+    if (minutes >= 20) return 'good';
+    if (minutes >= 10) return 'normal';
+    return 'low';
+  }
+  
+  if (minutes >= 120) return 'excellent';
+  if (minutes >= 60) return 'good';
+  if (minutes >= 30) return 'normal';
+  return 'low';
+}
+
+export function getProductivityLabel(minutes: number, category: ActivityCategory): string {
+  const level = getProductivityLevel(minutes, category);
+  
+  const labels: Record<string, string> = {
+    excellent: '🔥 Отличный результат!',
+    good: '👍 Хороший результат',
+    normal: '😐 Нормально',
+    low: '😴 Мало времени',
+  };
+  
+  return labels[level] || labels.normal;
+}

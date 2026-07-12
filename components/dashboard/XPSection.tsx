@@ -57,6 +57,22 @@ export default function XPSection({ data }: XPSectionProps) {
           </p>
         </div>
       </div>
+
+      <div className="mt-6 bg-white/5 rounded-xl p-4 border border-white/10">
+        <h4 className="text-slate-400 text-sm mb-3">Система наград</h4>
+        <div className="grid grid-cols-2 gap-4 text-sm">
+          <div>
+            <p className="text-slate-400 mb-1">🐍 Python / 📖 Geek materials</p>
+            <p className="text-white">20 мин = <span className="text-green-400">Хорошо</span></p>
+            <p className="text-white">1 час = <span className="text-yellow-400">Отлично</span></p>
+          </div>
+          <div>
+            <p className="text-slate-400 mb-1">Множители XP</p>
+            <p className="text-white">Python: <span className="text-purple-400">x1.5</span></p>
+            <p className="text-white">Стрик: <span className="text-orange-400">+10%/день</span></p>
+          </div>
+        </div>
+      </div>
     </Card>
   );
 }

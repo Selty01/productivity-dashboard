@@ -2,6 +2,7 @@
 
 import Card from '@/components/ui/Card';
 import { Activity, CATEGORY_COLORS, CATEGORY_ICONS } from '@/types';
+import { getProductivityLabel } from '@/lib/gamification';
 
 interface TodayResultsProps {
   activities: Activity[];
@@ -19,14 +20,6 @@ export default function TodayResults({ activities }: TodayResultsProps) {
     return acc;
   }, {} as Record<string, number>);
 
-  const getProductivityLabel = (hours: number) => {
-    if (hours >= 8) return '🔥 Сверхпродуктивный';
-    if (hours >= 6) return '💪 Отличный день';
-    if (hours >= 4) return '👍 Хороший день';
-    if (hours >= 2) return '😐 Нормальный день';
-    return '😴 Ленивый день';
-  };
-
   return (
     <Card gradient="blue" className="p-6">
       <div className="flex items-center justify-between mb-4">
@@ -39,7 +32,11 @@ export default function TodayResults({ activities }: TodayResultsProps) {
       <div className="text-center mb-6">
         <p className="text-slate-400 text-sm mb-1">Время активности</p>
         <p className="text-white text-5xl font-bold mb-2">{totalHours}ч</p>
-        <p className="text-slate-400">{getProductivityLabel(parseFloat(totalHours))}</p>
+        {todayActivities.length > 0 ? (
+          <p className="text-slate-400">{getProductivityLabel(totalMinutes, 'Python')}</p>
+        ) : (
+          <p className="text-slate-500">Начни свой продуктивный день!</p>
+        )}
       </div>
 
       <div className="grid grid-cols-2 gap-4">
@@ -52,18 +49,21 @@ export default function TodayResults({ activities }: TodayResultsProps) {
             <p className="text-2xl font-bold" style={{ color: CATEGORY_COLORS[category as keyof typeof CATEGORY_COLORS] }}>
               {(minutes / 60).toFixed(1)}ч
             </p>
+            <p className="text-xs text-slate-500 mt-1">
+              {getProductivityLabel(minutes, category as keyof typeof CATEGORY_ICONS)}
+            </p>
           </div>
         ))}
         {Object.keys(categoryBreakdown).length === 0 && (
           <div className="col-span-2 text-center text-slate-500 py-8">
-            Нет активностей за сегодня
+            Добавь первую активность через таймер 👇
           </div>
         )}
       </div>
 
       {todayActivities.length > 0 && (
         <div className="mt-6 space-y-2">
-          <h4 className="text-slate-400 text-sm uppercase tracking-wider mb-3">Активности</h4>
+          <h4 className="text-slate-400 text-sm uppercase tracking-wider mb-3">Активности сегодня</h4>
           {todayActivities.map((activity) => (
             <div key={activity.id} className="flex items-center justify-between bg-white/5 rounded-lg p-3 border border-white/10">
               <div className="flex items-center gap-3">

@@ -85,7 +85,7 @@ export default function Home() {
                 📊 Productivity Dashboard
               </h1>
               <p className="text-slate-400">
-                {activities.length} активностей загружено из Notion
+                Данные загружены из Notion • {activities.length} активностей
               </p>
             </div>
             <button
