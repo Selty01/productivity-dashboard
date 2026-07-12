@@ -9,9 +9,8 @@ interface SidebarProps {
 
 const NAV_ITEMS = [
   { id: 'home', icon: '🏠', label: 'Главная' },
+  { id: 'activities', icon: '📋', label: 'Активности' },
   { id: 'stats', icon: '📊', label: 'Статистика' },
-  { id: 'tasks', icon: '🧠', label: 'Задачи' },
-  { id: 'news', icon: '📰', label: 'Новости' },
   { id: 'settings', icon: '⚙️', label: 'Настройки' },
 ];
 

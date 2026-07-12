@@ -9,6 +9,7 @@ import WeeklyGoals from '@/components/dashboard/WeeklyGoals';
 import ActivityChart from '@/components/dashboard/ActivityChart';
 import TimerWidget from '@/components/timer/TimerWidget';
 import CategoryPicker from '@/components/ui/CategoryPicker';
+import ActivitiesManager from '@/components/dashboard/ActivitiesManager';
 import { GamificationData, Activity, ActivityCategory, categorizeActivity, saveCustomMapping, loadCustomMappings } from '@/types';
 
 export default function Home() {
@@ -117,56 +118,78 @@ export default function Home() {
       <Sidebar activePage={activePage} onNavigate={setActivePage} />
 
       <div className="flex-1 p-8">
-        <div className="flex justify-between items-center mb-8">
-          <h1 className="text-2xl font-semibold">Продуктивность</h1>
-          <button
-            onClick={fetchData}
-            className="bg-[#38bdf8] hover:bg-[#0ea5e9] text-black px-4 py-2 rounded-xl transition-colors font-semibold text-sm"
-          >
-            + Обновить
-          </button>
-        </div>
+        {activePage === 'home' && (
+          <>
+            <div className="flex justify-between items-center mb-8">
+              <h1 className="text-2xl font-semibold">Продуктивность</h1>
+              <button
+                onClick={fetchData}
+                className="bg-[#38bdf8] hover:bg-[#0ea5e9] text-black px-4 py-2 rounded-xl transition-colors font-semibold text-sm"
+              >
+                + Обновить
+              </button>
+            </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
-          <div className="bg-[#020617] p-5 rounded-2xl border border-[#1e293b] hover:border-[#38bdf8] hover:-translate-y-1 transition-all">
-            <h3 className="text-[#38bdf8] text-base font-semibold mb-2">📅 Сегодня</h3>
-            <p className="text-[#94a3b8] text-sm">{activities.length} активностей</p>
-          </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
+              <div className="bg-[#020617] p-5 rounded-2xl border border-[#1e293b] hover:border-[#38bdf8] hover:-translate-y-1 transition-all">
+                <h3 className="text-[#38bdf8] text-base font-semibold mb-2">📅 Сегодня</h3>
+                <p className="text-[#94a3b8] text-sm">{activities.length} активностей</p>
+              </div>
 
-          <div className="bg-[#020617] p-5 rounded-2xl border border-[#1e293b] hover:border-[#38bdf8] hover:-translate-y-1 transition-all">
-            <h3 className="text-[#38bdf8] text-base font-semibold mb-2">🔥 Стрик</h3>
-            <p className="text-[#94a3b8] text-sm">{gamification?.streak || 0} дней подряд</p>
-          </div>
+              <div className="bg-[#020617] p-5 rounded-2xl border border-[#1e293b] hover:border-[#38bdf8] hover:-translate-y-1 transition-all">
+                <h3 className="text-[#38bdf8] text-base font-semibold mb-2">🔥 Стрик</h3>
+                <p className="text-[#94a3b8] text-sm">{gamification?.streak || 0} дней подряд</p>
+              </div>
 
-          <div className="bg-[#020617] p-5 rounded-2xl border border-[#1e293b] hover:border-[#38bdf8] hover:-translate-y-1 transition-all">
-            <h3 className="text-[#38bdf8] text-base font-semibold mb-2">📈 Уровень</h3>
-            <p className="text-[#94a3b8] text-sm">Уровень {gamification?.level || 0}</p>
-          </div>
+              <div className="bg-[#020617] p-5 rounded-2xl border border-[#1e293b] hover:border-[#38bdf8] hover:-translate-y-1 transition-all">
+                <h3 className="text-[#38bdf8] text-base font-semibold mb-2">📈 Уровень</h3>
+                <p className="text-[#94a3b8] text-sm">Уровень {gamification?.level || 0}</p>
+              </div>
 
-          <div className="bg-[#020617] p-5 rounded-2xl border border-[#1e293b] hover:border-[#38bdf8] hover:-translate-y-1 transition-all">
-            <h3 className="text-[#38bdf8] text-base font-semibold mb-2">⏱ XP</h3>
-            <p className="text-[#94a3b8] text-sm">{gamification?.totalXP || 0} XP</p>
-          </div>
-        </div>
+              <div className="bg-[#020617] p-5 rounded-2xl border border-[#1e293b] hover:border-[#38bdf8] hover:-translate-y-1 transition-all">
+                <h3 className="text-[#38bdf8] text-base font-semibold mb-2">⏱ XP</h3>
+                <p className="text-[#94a3b8] text-sm">{gamification?.totalXP || 0} XP</p>
+              </div>
+            </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <div className="lg:col-span-2 space-y-6">
-            {gamification && <XPSection data={gamification} />}
-            {gamification && (
-              <StreakSection
-                streak={gamification.streak}
-                recordStreak={gamification.recordStreak}
-              />
-            )}
-            <TodayResults activities={activities} />
-            <ActivityChart activities={activities} />
-          </div>
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              <div className="lg:col-span-2 space-y-6">
+                {gamification && <XPSection data={gamification} />}
+                {gamification && (
+                  <StreakSection
+                    streak={gamification.streak}
+                    recordStreak={gamification.recordStreak}
+                  />
+                )}
+                <TodayResults activities={activities} />
+                <ActivityChart activities={activities} />
+              </div>
 
-          <div className="space-y-6">
-            <TimerWidget onActivityAdded={fetchData} />
-            <WeeklyGoals activities={activities} />
+              <div className="space-y-6">
+                <TimerWidget onActivityAdded={fetchData} />
+                <WeeklyGoals activities={activities} />
+              </div>
+            </div>
+          </>
+        )}
+
+        {activePage === 'activities' && (
+          <ActivitiesManager onRefresh={fetchData} />
+        )}
+
+        {activePage === 'stats' && (
+          <div className="text-center py-20 text-[#64748b]">
+            <p className="text-4xl mb-4">📊</p>
+            <p>Скоро будет</p>
           </div>
-        </div>
+        )}
+
+        {activePage === 'settings' && (
+          <div className="text-center py-20 text-[#64748b]">
+            <p className="text-4xl mb-4">⚙️</p>
+            <p>Скоро будет</p>
+          </div>
+        )}
       </div>
 
       {pendingActivity && (
