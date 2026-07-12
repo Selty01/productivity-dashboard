@@ -17,11 +17,11 @@ export default function StreakSection({ streak, recordStreak }: StreakSectionPro
   const progress = ((streak - prevMilestone) / (nextMilestone - prevMilestone)) * 100;
 
   return (
-    <Card gradient="orange" className="p-6">
+    <Card gradient="default" className="p-6">
       <div className="flex items-center gap-3 mb-4">
         <span className="text-3xl">🔥</span>
         <div>
-          <h3 className="text-slate-400 text-sm uppercase tracking-wider">Стрик</h3>
+          <h3 className="text-[#94a3b8] text-sm uppercase tracking-wider">Стрик</h3>
           <p className="text-white text-2xl font-bold">
             {streak > 0 ? `${streak} ${streak === 1 ? 'день' : 'дней'} подряд — продолжай!` : 'Начни стрик сегодня!'}
           </p>
@@ -29,15 +29,15 @@ export default function StreakSection({ streak, recordStreak }: StreakSectionPro
       </div>
 
       <div className="grid grid-cols-2 gap-4 mb-6">
-        <div className="bg-white/5 rounded-xl p-4 border border-white/10">
-          <div className="flex items-center gap-2 text-slate-400 text-sm mb-1">
+        <div className="bg-[#0f172a] rounded-xl p-4 border border-[#1e293b]">
+          <div className="flex items-center gap-2 text-[#94a3b8] text-sm mb-1">
             <span className="text-orange-400">🔥</span>
             <span>Текущий стрик</span>
           </div>
           <p className="text-white text-3xl font-bold">{streak} дн.</p>
         </div>
-        <div className="bg-white/5 rounded-xl p-4 border border-white/10">
-          <div className="flex items-center gap-2 text-slate-400 text-sm mb-1">
+        <div className="bg-[#0f172a] rounded-xl p-4 border border-[#1e293b]">
+          <div className="flex items-center gap-2 text-[#94a3b8] text-sm mb-1">
             <span className="text-yellow-400">🏆</span>
             <span>Рекорд</span>
           </div>
@@ -45,8 +45,8 @@ export default function StreakSection({ streak, recordStreak }: StreakSectionPro
         </div>
       </div>
 
-      <div className="bg-white/5 rounded-xl p-4 border border-white/10">
-        <div className="flex justify-between text-sm text-slate-400 mb-2">
+      <div className="bg-[#0f172a] rounded-xl p-4 border border-[#1e293b]">
+        <div className="flex justify-between text-sm text-[#94a3b8] mb-2">
           <span>До milestones {nextMilestone} дней</span>
           <span>{streak} / {nextMilestone} дней · {Math.round(progress)}%</span>
         </div>

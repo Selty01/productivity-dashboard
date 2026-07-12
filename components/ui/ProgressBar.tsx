@@ -11,7 +11,7 @@ interface ProgressBarProps {
 
 const colorClasses = {
   purple: 'bg-gradient-to-r from-purple-500 to-indigo-500',
-  blue: 'bg-gradient-to-r from-blue-500 to-cyan-500',
+  blue: 'bg-gradient-to-r from-[#38bdf8] to-cyan-500',
   orange: 'bg-gradient-to-r from-orange-500 to-red-500',
   green: 'bg-gradient-to-r from-green-500 to-emerald-500',
   yellow: 'bg-gradient-to-r from-yellow-500 to-amber-500',
@@ -19,7 +19,7 @@ const colorClasses = {
 
 const glowClasses = {
   purple: 'shadow-[0_0_15px_rgba(139,92,246,0.5)]',
-  blue: 'shadow-[0_0_15px_rgba(59,130,246,0.5)]',
+  blue: 'shadow-[0_0_15px_rgba(56,189,248,0.5)]',
   orange: 'shadow-[0_0_15px_rgba(249,115,22,0.5)]',
   green: 'shadow-[0_0_15px_rgba(34,197,94,0.5)]',
   yellow: 'shadow-[0_0_15px_rgba(234,179,8,0.5)]',
@@ -34,7 +34,7 @@ const sizeClasses = {
 export default function ProgressBar({
   value,
   max,
-  color = 'purple',
+  color = 'blue',
   showLabel = false,
   size = 'md',
   animated = true,
@@ -44,12 +44,12 @@ export default function ProgressBar({
   return (
     <div className="w-full">
       {showLabel && (
-        <div className="flex justify-between text-sm text-slate-400 mb-1">
+        <div className="flex justify-between text-sm text-[#94a3b8] mb-1">
           <span>{Math.round(value)}</span>
           <span>{Math.round(max)}</span>
         </div>
       )}
-      <div className={`w-full bg-white/10 rounded-full ${sizeClasses[size]} overflow-hidden`}>
+      <div className={`w-full bg-[#1e293b] rounded-full ${sizeClasses[size]} overflow-hidden`}>
         <div
           className={`
             ${colorClasses[color]}

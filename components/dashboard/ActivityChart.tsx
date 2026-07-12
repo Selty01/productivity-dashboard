@@ -31,8 +31,8 @@ export default function ActivityChart({ activities }: ActivityChartProps) {
   const CustomTooltip = ({ active, payload, label }: { active?: boolean; payload?: Array<{ value: number }>; label?: string }) => {
     if (active && payload && payload.length) {
       return (
-        <div className="bg-slate-800 border border-slate-700 rounded-lg p-3 shadow-xl">
-          <p className="text-slate-400 text-sm">{label}</p>
+        <div className="bg-[#1e293b] border border-[#334155] rounded-lg p-3 shadow-xl">
+          <p className="text-[#94a3b8] text-sm">{label}</p>
           <p className="text-white font-bold">{payload[0].value}ч</p>
         </div>
       );
@@ -43,7 +43,7 @@ export default function ActivityChart({ activities }: ActivityChartProps) {
   return (
     <Card gradient="default" className="p-6">
       <div className="flex items-center justify-between mb-4">
-        <h3 className="text-slate-400 text-sm uppercase tracking-wider">Активность за неделю</h3>
+        <h3 className="text-[#94a3b8] text-sm uppercase tracking-wider">Активность за неделю</h3>
       </div>
 
       <div className="h-64">
@@ -51,8 +51,8 @@ export default function ActivityChart({ activities }: ActivityChartProps) {
           <AreaChart data={chartData}>
             <defs>
               <linearGradient id="colorHours" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="5%" stopColor="#8b5cf6" stopOpacity={0.3} />
-                <stop offset="95%" stopColor="#8b5cf6" stopOpacity={0} />
+                <stop offset="5%" stopColor="#38bdf8" stopOpacity={0.3} />
+                <stop offset="95%" stopColor="#38bdf8" stopOpacity={0} />
               </linearGradient>
             </defs>
             <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
@@ -74,11 +74,11 @@ export default function ActivityChart({ activities }: ActivityChartProps) {
             <Area
               type="monotone"
               dataKey="hours"
-              stroke="#8b5cf6"
+              stroke="#38bdf8"
               strokeWidth={3}
               fillOpacity={1}
               fill="url(#colorHours)"
-              dot={{ fill: '#8b5cf6', strokeWidth: 2, r: 4 }}
+              dot={{ fill: '#38bdf8', strokeWidth: 2, r: 4 }}
               activeDot={{ r: 6, strokeWidth: 2 }}
             />
           </AreaChart>

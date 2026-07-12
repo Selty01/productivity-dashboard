@@ -23,12 +23,12 @@ export default function CategoryPicker({ activityName, onCategorySelected, onSki
 
   return (
     <div className="fixed inset-0 bg-black/70 flex items-center justify-center z-50 p-4">
-      <div className="bg-[#1a1a2e] rounded-2xl p-6 max-w-md w-full border border-white/10 shadow-2xl">
+      <div className="bg-[#020617] rounded-2xl p-6 max-w-md w-full border border-[#1e293b] shadow-2xl">
         <div className="text-center mb-6">
           <div className="text-4xl mb-3">❓</div>
           <h3 className="text-white text-xl font-bold mb-2">Как категоризировать?</h3>
-          <p className="text-slate-400">
-            К 활ности <span className="text-white font-semibold">"{activityName}"</span> какую категорию отнести?
+          <p className="text-[#94a3b8]">
+            К активности <span className="text-white font-semibold">"{activityName}"</span> какую категорию отнести?
           </p>
         </div>
 
@@ -39,8 +39,8 @@ export default function CategoryPicker({ activityName, onCategorySelected, onSki
               onClick={() => setSelected(cat)}
               className={`flex items-center gap-2 p-3 rounded-xl border transition-all ${
                 selected === cat
-                  ? 'border-white/40 bg-white/10 scale-105'
-                  : 'border-white/10 bg-white/5 hover:bg-white/10'
+                  ? 'border-[#38bdf8]/40 bg-[#38bdf8]/10 scale-105'
+                  : 'border-[#1e293b] bg-[#0f172a] hover:bg-[#1e293b]'
               }`}
             >
               <span className="text-xl">{CATEGORY_ICONS[cat]}</span>
@@ -52,20 +52,20 @@ export default function CategoryPicker({ activityName, onCategorySelected, onSki
         <div className="flex gap-3">
           <button
             onClick={onSkip}
-            className="flex-1 py-3 px-4 rounded-xl border border-white/10 text-slate-400 hover:bg-white/5 transition-colors"
+            className="flex-1 py-3 px-4 rounded-xl border border-[#1e293b] text-[#94a3b8] hover:bg-[#1e293b] transition-colors"
           >
             Пропустить (Other)
           </button>
           <button
             onClick={handleSave}
             disabled={!selected}
-            className="flex-1 py-3 px-4 rounded-xl bg-gradient-to-r from-purple-500 to-blue-500 text-white font-semibold hover:opacity-90 transition-opacity disabled:opacity-40 disabled:cursor-not-allowed"
+            className="flex-1 py-3 px-4 rounded-xl bg-[#38bdf8] text-black font-semibold hover:bg-[#0ea5e9] transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
           >
             Сохранить
           </button>
         </div>
 
-        <p className="text-slate-500 text-xs text-center mt-4">
+        <p className="text-[#64748b] text-xs text-center mt-4">
           Выбор запомнится и больше не спросит
         </p>
       </div>

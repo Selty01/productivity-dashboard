@@ -88,9 +88,9 @@ export default function TimerWidget({ onActivityAdded }: TimerWidgetProps) {
   }, [startTime, elapsed, category, name, onActivityAdded]);
 
   return (
-    <Card gradient="purple" className="p-6">
+    <Card gradient="default" className="p-6">
       <div className="flex items-center justify-between mb-4">
-        <h3 className="text-slate-400 text-sm uppercase tracking-wider">Таймер</h3>
+        <h3 className="text-[#94a3b8] text-sm uppercase tracking-wider">Таймер</h3>
         {isRunning && (
           <div className="flex items-center gap-2">
             <div className="w-2 h-2 rounded-full bg-red-500 animate-pulse" />
@@ -104,7 +104,7 @@ export default function TimerWidget({ onActivityAdded }: TimerWidgetProps) {
           {formatTime(elapsed)}
         </p>
         {isRunning && (
-          <p className="text-slate-400 text-sm">
+          <p className="text-[#94a3b8] text-sm">
             {CATEGORY_ICONS[category]} {category}
           </p>
         )}
@@ -112,18 +112,18 @@ export default function TimerWidget({ onActivityAdded }: TimerWidgetProps) {
 
       <div className="space-y-4">
         <div>
-          <label className="text-slate-400 text-sm mb-2 block">Название</label>
+          <label className="text-[#94a3b8] text-sm mb-2 block">Название</label>
           <input
             type="text"
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="Например: Разработка API"
-            className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:border-purple-500/50 transition-colors"
+            className="w-full bg-[#0f172a] border border-[#1e293b] rounded-xl px-4 py-2.5 text-white placeholder-[#64748b] focus:outline-none focus:border-[#38bdf8]/50 transition-colors"
           />
         </div>
 
         <div>
-          <label className="text-slate-400 text-sm mb-2 block">Категория</label>
+          <label className="text-[#94a3b8] text-sm mb-2 block">Категория</label>
           <div className="grid grid-cols-6 gap-2">
             {(['Python', 'Trading', 'Training', 'Sports', 'Reading', 'Study'] as ActivityCategory[]).map((cat) => (
               <button
@@ -132,8 +132,8 @@ export default function TimerWidget({ onActivityAdded }: TimerWidgetProps) {
                 className={`
                   p-2 rounded-xl border transition-all duration-200
                   ${category === cat
-                    ? 'border-purple-500/50 bg-purple-500/20'
-                    : 'border-white/10 bg-white/5 hover:bg-white/10'
+                    ? 'border-[#38bdf8]/50 bg-[#38bdf8]/20'
+                    : 'border-[#1e293b] bg-[#0f172a] hover:bg-[#1e293b]'
                   }
                 `}
               >

@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect, useCallback } from 'react';
+import Sidebar from '@/components/layout/Sidebar';
 import XPSection from '@/components/dashboard/XPSection';
 import StreakSection from '@/components/dashboard/StreakSection';
 import TodayResults from '@/components/dashboard/TodayResults';
@@ -16,6 +17,7 @@ export default function Home() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [pendingActivity, setPendingActivity] = useState<Activity | null>(null);
+  const [activePage, setActivePage] = useState('home');
 
   const fetchData = useCallback(async () => {
     try {
@@ -84,10 +86,10 @@ export default function Home() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#0a0a0f] flex items-center justify-center">
+      <div className="min-h-screen bg-[#0f172a] flex items-center justify-center">
         <div className="text-center">
-          <div className="w-16 h-16 border-4 border-purple-500/30 border-t-purple-500 rounded-full animate-spin mx-auto mb-4" />
-          <p className="text-slate-400">Загрузка данных из Notion...</p>
+          <div className="w-16 h-16 border-4 border-[#38bdf8]/30 border-t-[#38bdf8] rounded-full animate-spin mx-auto mb-4" />
+          <p className="text-[#94a3b8]">Загрузка данных из Notion...</p>
         </div>
       </div>
     );
@@ -95,14 +97,14 @@ export default function Home() {
 
   if (error) {
     return (
-      <div className="min-h-screen bg-[#0a0a0f] flex items-center justify-center">
+      <div className="min-h-screen bg-[#0f172a] flex items-center justify-center">
         <div className="text-center max-w-md">
           <div className="text-6xl mb-4">⚠️</div>
           <h2 className="text-xl font-bold text-white mb-2">Ошибка загрузки</h2>
-          <p className="text-slate-400 mb-4">{error}</p>
+          <p className="text-[#94a3b8] mb-4">{error}</p>
           <button
             onClick={fetchData}
-            className="bg-purple-500 hover:bg-purple-600 text-white px-6 py-2 rounded-xl transition-colors"
+            className="bg-[#38bdf8] hover:bg-[#0ea5e9] text-black px-6 py-2 rounded-xl transition-colors font-semibold"
           >
             Попробовать снова
           </button>
@@ -112,27 +114,41 @@ export default function Home() {
   }
 
   return (
-    <div className="min-h-screen bg-[#0a0a0f] text-white">
-      <div className="max-w-7xl mx-auto px-4 py-8">
-        <header className="mb-8">
-          <div className="flex items-center justify-between">
-            <div>
-              <h1 className="text-3xl font-bold text-white mb-2">
-                📊 Productivity Dashboard
-              </h1>
-              <p className="text-slate-400">
-                Данные загружены из Notion • {activities.length} активностей
-              </p>
-            </div>
-            <button
-              onClick={fetchData}
-              className="bg-white/10 hover:bg-white/20 text-white px-4 py-2 rounded-xl transition-colors flex items-center gap-2"
-            >
-              <span>🔄</span>
-              <span>Обновить</span>
-            </button>
+    <div className="min-h-screen bg-[#0f172a] text-[#e2e8f0] flex">
+      <Sidebar activePage={activePage} onNavigate={setActivePage} />
+
+      <div className="flex-1 p-8">
+        <div className="flex justify-between items-center mb-8">
+          <h1 className="text-2xl font-semibold">Продуктивность</h1>
+          <button
+            onClick={fetchData}
+            className="bg-[#38bdf8] hover:bg-[#0ea5e9] text-black px-4 py-2 rounded-xl transition-colors font-semibold text-sm"
+          >
+            + Обновить
+          </button>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
+          <div className="bg-[#020617] p-5 rounded-2xl border border-[#1e293b] hover:border-[#38bdf8] hover:-translate-y-1 transition-all">
+            <h3 className="text-[#38bdf8] text-base font-semibold mb-2">📅 Сегодня</h3>
+            <p className="text-[#94a3b8] text-sm">{activities.length} активностей</p>
           </div>
-        </header>
+
+          <div className="bg-[#020617] p-5 rounded-2xl border border-[#1e293b] hover:border-[#38bdf8] hover:-translate-y-1 transition-all">
+            <h3 className="text-[#38bdf8] text-base font-semibold mb-2">🔥 Стрик</h3>
+            <p className="text-[#94a3b8] text-sm">{gamification?.streak || 0} дней подряд</p>
+          </div>
+
+          <div className="bg-[#020617] p-5 rounded-2xl border border-[#1e293b] hover:border-[#38bdf8] hover:-translate-y-1 transition-all">
+            <h3 className="text-[#38bdf8] text-base font-semibold mb-2">📈 Уровень</h3>
+            <p className="text-[#94a3b8] text-sm">Уровень {gamification?.level || 0}</p>
+          </div>
+
+          <div className="bg-[#020617] p-5 rounded-2xl border border-[#1e293b] hover:border-[#38bdf8] hover:-translate-y-1 transition-all">
+            <h3 className="text-[#38bdf8] text-base font-semibold mb-2">⏱ XP</h3>
+            <p className="text-[#94a3b8] text-sm">{gamification?.totalXP || 0} XP</p>
+          </div>
+        </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <div className="lg:col-span-2 space-y-6">

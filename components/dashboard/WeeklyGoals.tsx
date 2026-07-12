@@ -21,36 +21,38 @@ export default function WeeklyGoals({ activities }: WeeklyGoalsProps) {
   const activeDays = new Set(weekActivities.map(a => a.date.split('T')[0])).size;
 
   const categoryStats = weekActivities.reduce((acc, a) => {
-    acc[a.category] = (acc[a.category] || 0) + a.duration / 60;
+    if (a.category !== 'Other') {
+      acc[a.category] = (acc[a.category] || 0) + a.duration / 60;
+    }
     return acc;
   }, {} as Record<string, number>);
 
   return (
-    <Card gradient="green" className="p-6">
+    <Card gradient="default" className="p-6">
       <div className="flex items-center justify-between mb-4">
-        <h3 className="text-slate-400 text-sm uppercase tracking-wider">Цели на неделю</h3>
-        <div className="bg-white/10 rounded-full px-3 py-1">
+        <h3 className="text-[#94a3b8] text-sm uppercase tracking-wider">Цели на неделю</h3>
+        <div className="bg-[#1e293b] rounded-full px-3 py-1">
           <span className="text-white text-sm">Прогресс за 7 дней</span>
         </div>
       </div>
 
       <div className="grid grid-cols-3 gap-4 mb-6">
-        <div className="bg-white/5 rounded-xl p-4 border border-white/10 text-center">
-          <p className="text-slate-400 text-sm mb-1">Python</p>
+        <div className="bg-[#0f172a] rounded-xl p-4 border border-[#1e293b] text-center">
+          <p className="text-[#94a3b8] text-sm mb-1">Python</p>
           <p className="text-2xl font-bold" style={{ color: CATEGORY_COLORS.Python }}>
             {(categoryStats.Python || 0).toFixed(1)}
           </p>
-          <p className="text-slate-500 text-xs">часов</p>
+          <p className="text-[#64748b] text-xs">часов</p>
         </div>
-        <div className="bg-white/5 rounded-xl p-4 border border-white/10 text-center">
-          <p className="text-slate-400 text-sm mb-1">Всего</p>
+        <div className="bg-[#0f172a] rounded-xl p-4 border border-[#1e293b] text-center">
+          <p className="text-[#94a3b8] text-sm mb-1">Всего</p>
           <p className="text-2xl font-bold text-white">{totalHours.toFixed(1)}</p>
-          <p className="text-slate-500 text-xs">часов</p>
+          <p className="text-[#64748b] text-xs">часов</p>
         </div>
-        <div className="bg-white/5 rounded-xl p-4 border border-white/10 text-center">
-          <p className="text-slate-400 text-sm mb-1">Активных дней</p>
+        <div className="bg-[#0f172a] rounded-xl p-4 border border-[#1e293b] text-center">
+          <p className="text-[#94a3b8] text-sm mb-1">Активных дней</p>
           <p className="text-2xl font-bold text-white">{activeDays}</p>
-          <p className="text-slate-500 text-xs">из 7</p>
+          <p className="text-[#64748b] text-xs">из 7</p>
         </div>
       </div>
 
@@ -59,19 +61,19 @@ export default function WeeklyGoals({ activities }: WeeklyGoalsProps) {
           .sort(([, a], [, b]) => b - a)
           .slice(0, 5)
           .map(([category, hours]) => (
-            <div key={category} className="bg-white/5 rounded-xl p-3 border border-white/10">
+            <div key={category} className="bg-[#0f172a] rounded-xl p-3 border border-[#1e293b]">
               <div className="flex items-center justify-between mb-2">
                 <div className="flex items-center gap-2">
                   <span>{CATEGORY_ICONS[category as keyof typeof CATEGORY_ICONS]}</span>
                   <span className="text-white text-sm font-medium">{category}</span>
                 </div>
-                <span className="text-slate-400 text-sm">
+                <span className="text-[#94a3b8] text-sm">
                   {hours.toFixed(1)}ч
                 </span>
               </div>
               <ProgressBar
                 value={hours}
-                max={Math.max(...Object.values(categoryStats))}
+                max={Math.max(...Object.values(categoryStats), 1)}
                 color="green"
                 size="sm"
                 animated={false}
