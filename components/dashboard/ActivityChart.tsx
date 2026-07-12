@@ -18,7 +18,7 @@ export default function ActivityChart({ activities }: ActivityChartProps) {
     });
 
     return last7Days.map(date => {
-      const dayActivities = activities.filter(a => a.date.split('T')[0] === date);
+      const dayActivities = activities.filter(a => a.date.split('T')[0] === date && a.completed);
       const totalMinutes = dayActivities.reduce((sum, a) => sum + a.duration, 0);
 
       return {

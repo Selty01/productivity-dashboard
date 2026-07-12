@@ -10,7 +10,7 @@ interface TodayResultsProps {
 
 export default function TodayResults({ activities }: TodayResultsProps) {
   const today = new Date().toISOString().split('T')[0];
-  const todayActivities = activities.filter(a => a.date.split('T')[0] === today);
+  const todayActivities = activities.filter(a => a.date.split('T')[0] === today && a.completed);
 
   const totalMinutes = todayActivities
     .filter(a => a.category !== 'Other')

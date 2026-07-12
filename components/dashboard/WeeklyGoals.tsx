@@ -14,7 +14,7 @@ export default function WeeklyGoals({ activities }: WeeklyGoalsProps) {
 
   const weekActivities = activities.filter(a => {
     const date = new Date(a.date);
-    return date >= weekAgo && date <= now;
+    return date >= weekAgo && date <= now && a.completed;
   });
 
   const productiveActivities = weekActivities.filter(a => a.category !== 'Other');

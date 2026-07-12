@@ -26,7 +26,7 @@ export function calculateLevel(totalXP: number): { level: number; xpInLevel: num
 }
 
 export function calculateStreak(activities: Activity[]): { streak: number; recordStreak: number; lastActivityDate: string | null } {
-  const todayActivities = activities.filter(a => a.date.split('T')[0] === TODAY && a.category !== 'Other');
+  const todayActivities = activities.filter(a => a.date.split('T')[0] === TODAY && a.completed && a.category !== 'Other');
   
   if (todayActivities.length === 0) {
     return { streak: 0, recordStreak: 0, lastActivityDate: null };
@@ -40,9 +40,9 @@ export function calculateStreak(activities: Activity[]): { streak: number; recor
 }
 
 export function calculateGamificationData(activities: Activity[]): GamificationData {
-  const todayActivities = activities.filter(a => a.date.split('T')[0] === TODAY);
+  const todayActivities = activities.filter(a => a.date.split('T')[0] === TODAY && a.completed);
   const yesterday = new Date(Date.now() - 86400000).toISOString().split('T')[0];
-  const yesterdayActivities = activities.filter(a => a.date.split('T')[0] === yesterday);
+  const yesterdayActivities = activities.filter(a => a.date.split('T')[0] === yesterday && a.completed);
 
   const hasToday = todayActivities.filter(a => a.category !== 'Other').length > 0;
   const hasYesterday = yesterdayActivities.filter(a => a.category !== 'Other').length > 0;
@@ -86,7 +86,7 @@ export function calculateWeeklyStats(activities: Activity[]): {
 
   const weekActivities = activities.filter(a => {
     const date = new Date(a.date);
-    return date >= weekAgo && date <= now;
+    return date >= weekAgo && date <= now && a.completed;
   });
 
   const pythonHours = weekActivities

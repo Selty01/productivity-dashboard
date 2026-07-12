@@ -72,14 +72,14 @@ export default function StatsPage() {
   const weekAgo = new Date(now.getTime() - 7 * 86400000);
 
   const todayActivities = useMemo(
-    () => activities.filter(a => a.date.split('T')[0] === today && a.category !== 'Other'),
+    () => activities.filter(a => a.date.split('T')[0] === today && a.completed && a.category !== 'Other'),
     [activities, today]
   );
 
   const weekActivities = useMemo(
     () => activities.filter(a => {
       const d = new Date(a.date);
-      return d >= weekAgo && d <= now && a.category !== 'Other';
+      return d >= weekAgo && d <= now && a.completed && a.category !== 'Other';
     }),
     [activities, weekAgo, now]
   );
@@ -94,7 +94,7 @@ export default function StatsPage() {
     for (let i = 6; i >= 0; i--) {
       const d = new Date(now.getTime() - i * 86400000).toISOString().split('T')[0];
       const hrs = activities
-        .filter(a => a.date.split('T')[0] === d && a.category !== 'Other')
+        .filter(a => a.date.split('T')[0] === d && a.completed && a.category !== 'Other')
         .reduce((s, a) => s + a.duration, 0) / 60;
       byDay.push(Math.round(hrs * 10) / 10);
     }
@@ -106,7 +106,7 @@ export default function StatsPage() {
     for (let i = 6; i >= 0; i--) {
       const d = new Date(now.getTime() - i * 86400000).toISOString().split('T')[0];
       const hrs = activities
-        .filter(a => a.date.split('T')[0] === d && a.category !== 'Other')
+        .filter(a => a.date.split('T')[0] === d && a.completed && a.category !== 'Other')
         .reduce((s, a) => s + a.duration, 0) / 60;
       byDay.push(Math.round(hrs * 10) / 10);
     }
@@ -118,7 +118,7 @@ export default function StatsPage() {
     for (let i = 13; i >= 0; i--) {
       const d = new Date(now.getTime() - i * 86400000).toISOString().split('T')[0];
       const hrs = activities
-        .filter(a => a.date.split('T')[0] === d && a.category !== 'Other')
+        .filter(a => a.date.split('T')[0] === d && a.completed && a.category !== 'Other')
         .reduce((s, a) => s + a.duration, 0) / 60;
       byDay.push(Math.round(hrs * 10) / 10);
     }
