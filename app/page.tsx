@@ -9,7 +9,7 @@ import WeeklyGoals from '@/components/dashboard/WeeklyGoals';
 import ActivityChart from '@/components/dashboard/ActivityChart';
 import TimerWidget from '@/components/timer/TimerWidget';
 import CategoryPicker from '@/components/ui/CategoryPicker';
-import { GamificationData, Activity, ActivityCategory, categorizeActivity, saveCustomMapping } from '@/types';
+import { GamificationData, Activity, ActivityCategory, categorizeActivity, saveCustomMapping, loadCustomMappings } from '@/types';
 
 export default function Home() {
   const [gamification, setGamification] = useState<GamificationData | null>(null);
@@ -40,19 +40,15 @@ export default function Home() {
 
       const processedActivities = activitiesData.map((a: Activity) => {
         const fixed = categorizeActivity(a.name);
-        console.log(`[CAT] "${a.name.trim()}" → "${fixed}"`);
         return { ...a, category: fixed };
       });
 
       setActivities(processedActivities);
 
-      const mappings = localStorage.getItem('category_mappings');
-      console.log('[CAT] localStorage mappings:', mappings);
-
+      const mappings = loadCustomMappings();
       const uncategorized = processedActivities.find(
-        (a: Activity) => a.category === 'Other'
+        (a: Activity) => a.category === 'Other' && !(a.name.trim().toLowerCase() in mappings)
       );
-      console.log('[CAT] first uncategorized:', uncategorized?.name);
       if (uncategorized) {
         setPendingActivity(uncategorized);
       }
@@ -81,7 +77,9 @@ export default function Home() {
   };
 
   const handleSkipCategory = () => {
-    console.log('[PICKER] Skipped');
+    if (pendingActivity) {
+      saveCustomMapping(pendingActivity.name, 'Other');
+    }
     setPendingActivity(null);
   };
 

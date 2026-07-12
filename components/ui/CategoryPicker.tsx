@@ -16,10 +16,7 @@ export default function CategoryPicker({ activityName, onCategorySelected, onSki
 
   const handleSave = () => {
     if (selected) {
-      console.log(`[PICKER] Saving: "${activityName}" → ${selected}`);
       saveCustomMapping(activityName, selected);
-      const check = localStorage.getItem('category_mappings');
-      console.log(`[PICKER] localStorage after save:`, check);
       onCategorySelected(selected);
     }
   };
