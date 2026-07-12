@@ -12,6 +12,7 @@ import CategoryPicker from '@/components/ui/CategoryPicker';
 import ActivitiesManager from '@/components/dashboard/ActivitiesManager';
 import StatsPage from '@/components/dashboard/StatsPage';
 import OpenTasks from '@/components/dashboard/OpenTasks';
+import RazboryPage from '@/components/dashboard/RazboryPage';
 import { GamificationData, Activity, ActivityCategory, categorizeActivity, saveCustomMapping, loadCustomMappings } from '@/types';
 
 export default function Home() {
@@ -181,6 +182,10 @@ export default function Home() {
 
         {activePage === 'tasks' && (
           <OpenTasks />
+        )}
+
+        {activePage === 'razbory' && (
+          <RazboryPage />
         )}
 
         {activePage === 'stats' && (
