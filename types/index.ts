@@ -100,12 +100,12 @@ export function loadCustomMappings(): Record<string, ActivityCategory> {
 
 export function saveCustomMapping(name: string, category: ActivityCategory): void {
   const mappings = loadCustomMappings();
-  mappings[name.toLowerCase()] = category;
+  mappings[name.trim().toLowerCase()] = category;
   localStorage.setItem('category_mappings', JSON.stringify(mappings));
 }
 
 export function categorizeActivity(name: string): ActivityCategory {
-  const lower = name.toLowerCase();
+  const lower = name.trim().toLowerCase();
   const customMappings = loadCustomMappings();
 
   if (customMappings[lower]) {

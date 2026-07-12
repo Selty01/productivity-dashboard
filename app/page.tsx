@@ -39,22 +39,19 @@ export default function Home() {
       setGamification(statsData.gamification);
 
       const processedActivities = activitiesData.map((a: Activity) => {
-        if (a.category === 'Other') {
-          const knownCategory = categorizeActivity(a.name);
-          if (knownCategory && knownCategory !== 'Other') {
-            return { ...a, category: knownCategory };
-          }
-        }
-        return a;
+        const fixed = categorizeActivity(a.name);
+        console.log(`[CAT] "${a.name}" → ${fixed}`);
+        return { ...a, category: fixed };
       });
 
       setActivities(processedActivities);
 
       const mappings = localStorage.getItem('category_mappings');
-      const customMappings = mappings ? JSON.parse(mappings) : {};
+      console.log('[CAT] saved mappings:', mappings);
       const uncategorized = processedActivities.find(
-        (a: Activity) => a.category === 'Other' && !customMappings[a.name.toLowerCase()]
+        (a: Activity) => a.category === 'Other'
       );
+      console.log('[CAT] uncategorized:', uncategorized?.name);
       if (uncategorized) {
         setPendingActivity(uncategorized);
       }
