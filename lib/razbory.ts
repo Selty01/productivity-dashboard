@@ -1,6 +1,6 @@
 import { Activity } from '@/types';
 
-const NOTION_API_KEY = process.env.NOTION_API_KEY || '';
+const NOTION_API_KEY = process.env.NOTION_RAZBORY_API_KEY || process.env.NOTION_API_KEY || '';
 const NOTION_RAZBORY_DATABASE_ID = process.env.NOTION_RAZBORY_DATABASE_ID || '';
 const NOTION_API_VERSION = '2022-06-28';
 
