@@ -13,10 +13,15 @@ export async function GET(request: Request) {
     }
 
     const now = new Date();
-    const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
-    const todayActivities = activities.filter(a => a.date.split('T')[0] === today);
+    const weekAgo = new Date(now.getTime() - 7 * 86400000);
+    const weekAgoStr = `${weekAgo.getFullYear()}-${String(weekAgo.getMonth() + 1).padStart(2, '0')}-${String(weekAgo.getDate()).padStart(2, '0')}`;
 
-    return NextResponse.json(todayActivities);
+    const recentActivities = activities.filter(a => {
+      const d = a.date.split('T')[0];
+      return d >= weekAgoStr;
+    });
+
+    return NextResponse.json(recentActivities);
   } catch (error) {
     return NextResponse.json(
       { error: 'Failed to fetch activities' },

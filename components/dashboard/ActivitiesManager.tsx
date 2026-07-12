@@ -20,15 +20,36 @@ export default function ActivitiesManager({ onRefresh }: ActivitiesManagerProps)
   const fetchActivities = useCallback(async () => {
     try {
       setLoading(true);
-      const res = await fetch('/api/activities');
-      if (!res.ok) throw new Error('Failed to fetch');
-      const data = await res.json();
+      const [actRes, razRes] = await Promise.all([
+        fetch('/api/activities'),
+        fetch('/api/razbory'),
+      ]);
 
-      const mappings = loadCustomMappings();
-      const processed = data.map((a: Activity) => {
-        const cat = categorizeActivity(a.name);
-        return { ...a, category: cat };
-      });
+      const actData = actRes.ok ? await actRes.json() : [];
+      const razData = razRes.ok ? await razRes.json() : [];
+
+      const processed: Activity[] = [
+        ...actData.map((a: Activity) => ({
+          ...a,
+          category: categorizeActivity(a.name),
+          source: 'activity' as const,
+        })),
+        ...razData.map((r: { id: string; name: string; date: string; endDate?: string; completed: boolean; youtubeUrl?: string; type?: string }) => ({
+          id: r.id,
+          name: r.name,
+          date: r.date,
+          endDate: r.endDate,
+          category: categorizeActivity(r.name) || 'Study',
+          duration: r.endDate
+            ? Math.round((new Date(r.endDate).getTime() - new Date(r.date).getTime()) / 60000)
+            : 60,
+          status: r.completed ? 'Done' : 'Not started',
+          completed: r.completed,
+          source: 'razbor' as const,
+          youtubeUrl: r.youtubeUrl,
+          razborType: r.type,
+        })),
+      ];
 
       setActivities(processed);
     } catch (err) {
@@ -65,6 +86,11 @@ export default function ActivitiesManager({ onRefresh }: ActivitiesManagerProps)
   };
 
   const filtered = activities.filter(a => {
+    const d = getDateFromISO(a.date);
+    const now = new Date();
+    const weekAgo = new Date(now.getTime() - 7 * 86400000);
+    const weekAgoStr = `${weekAgo.getFullYear()}-${String(weekAgo.getMonth() + 1).padStart(2, '0')}-${String(weekAgo.getDate()).padStart(2, '0')}`;
+    if (d < weekAgoStr) return false;
     if (search && !a.name.toLowerCase().includes(search.toLowerCase())) return false;
     if (filterCategory !== 'all' && a.category !== filterCategory) return false;
     return true;
@@ -147,7 +173,12 @@ export default function ActivitiesManager({ onRefresh }: ActivitiesManagerProps)
                       >
                         <span className="text-lg w-8 text-center">{CATEGORY_ICONS[activity.category]}</span>
                         <div className="flex-1 min-w-0">
-                          <p className="text-white text-sm font-medium truncate">{activity.name}</p>
+                          <div className="flex items-center gap-2">
+                            <p className="text-white text-sm font-medium truncate">{activity.name}</p>
+                            {activity.source === 'razbor' && (
+                              <span className="text-xs px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-400 shrink-0">Разбор</span>
+                            )}
+                          </div>
                           <p className="text-[#64748b] text-xs">{(activity.duration / 60).toFixed(1)}ч</p>
                         </div>
                         <select
