@@ -1,4 +1,4 @@
-export type ActivityCategory = 'Python' | 'Trading' | 'Training' | 'Sports' | 'Reading' | 'Study';
+export type ActivityCategory = 'Python' | 'Trading' | 'Training' | 'Sports' | 'Reading' | 'Study' | 'Other';
 
 export interface Activity {
   id: string;
@@ -55,6 +55,7 @@ export const CATEGORY_MULTIPLIERS: CategoryMultiplier[] = [
   { category: 'Sports', multiplier: 1.4, xpPerHour: 14 },
   { category: 'Reading', multiplier: 1.1, xpPerHour: 11 },
   { category: 'Study', multiplier: 1.3, xpPerHour: 13 },
+  { category: 'Other', multiplier: 0, xpPerHour: 0 },
 ];
 
 export const CATEGORY_COLORS: Record<ActivityCategory, string> = {
@@ -64,6 +65,7 @@ export const CATEGORY_COLORS: Record<ActivityCategory, string> = {
   Sports: '#22c55e',
   Reading: '#eab308',
   Study: '#06b6d4',
+  Other: '#6b7280',
 };
 
 export const CATEGORY_ICONS: Record<ActivityCategory, string> = {
@@ -73,6 +75,7 @@ export const CATEGORY_ICONS: Record<ActivityCategory, string> = {
   Sports: '💪',
   Reading: '📖',
   Study: '🎓',
+  Other: '📌',
 };
 
 export function categorizeActivity(name: string): ActivityCategory {
@@ -94,5 +97,5 @@ export function categorizeActivity(name: string): ActivityCategory {
     return 'Trading';
   }
 
-  return 'Study';
+  return 'Other';
 }

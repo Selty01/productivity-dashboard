@@ -57,7 +57,8 @@ export function calculateGamificationData(activities: Activity[]): GamificationD
 
   const { streak: streakResult, recordStreak, lastActivityDate } = calculateStreak(activities);
 
-  const totalXP = todayActivities.reduce((sum, a) => sum + calculateXP(a.duration, a.category, streak), 0);
+  const productiveActivities = todayActivities.filter(a => a.category !== 'Other');
+  const totalXP = productiveActivities.reduce((sum, a) => sum + calculateXP(a.duration, a.category, streak), 0);
   const todayXP = totalXP;
 
   const { level, xpInLevel, xpForNextLevel } = calculateLevel(totalXP);
