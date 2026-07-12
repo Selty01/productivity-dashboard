@@ -40,18 +40,19 @@ export default function Home() {
 
       const processedActivities = activitiesData.map((a: Activity) => {
         const fixed = categorizeActivity(a.name);
-        console.log(`[CAT] "${a.name}" → ${fixed}`);
+        console.log(`[CAT] "${a.name.trim()}" → "${fixed}"`);
         return { ...a, category: fixed };
       });
 
       setActivities(processedActivities);
 
       const mappings = localStorage.getItem('category_mappings');
-      console.log('[CAT] saved mappings:', mappings);
+      console.log('[CAT] localStorage mappings:', mappings);
+
       const uncategorized = processedActivities.find(
         (a: Activity) => a.category === 'Other'
       );
-      console.log('[CAT] uncategorized:', uncategorized?.name);
+      console.log('[CAT] first uncategorized:', uncategorized?.name);
       if (uncategorized) {
         setPendingActivity(uncategorized);
       }
@@ -80,6 +81,7 @@ export default function Home() {
   };
 
   const handleSkipCategory = () => {
+    console.log('[PICKER] Skipped');
     setPendingActivity(null);
   };
 
