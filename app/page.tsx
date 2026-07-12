@@ -10,6 +10,7 @@ import ActivityChart from '@/components/dashboard/ActivityChart';
 import TimerWidget from '@/components/timer/TimerWidget';
 import CategoryPicker from '@/components/ui/CategoryPicker';
 import ActivitiesManager from '@/components/dashboard/ActivitiesManager';
+import StatsPage from '@/components/dashboard/StatsPage';
 import { GamificationData, Activity, ActivityCategory, categorizeActivity, saveCustomMapping, loadCustomMappings } from '@/types';
 
 export default function Home() {
@@ -178,10 +179,7 @@ export default function Home() {
         )}
 
         {activePage === 'stats' && (
-          <div className="text-center py-20 text-[#64748b]">
-            <p className="text-4xl mb-4">📊</p>
-            <p>Скоро будет</p>
-          </div>
+          <StatsPage />
         )}
 
         {activePage === 'settings' && (

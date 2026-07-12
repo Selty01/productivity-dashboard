@@ -1,9 +1,17 @@
 import { NextResponse } from 'next/server';
 import { fetchActivities, createActivity, deleteActivity } from '@/lib/notion';
 
-export async function GET() {
+export async function GET(request: Request) {
   try {
+    const { searchParams } = new URL(request.url);
+    const all = searchParams.get('all') === 'true';
+
     const activities = await fetchActivities();
+
+    if (all) {
+      return NextResponse.json(activities);
+    }
+
     const today = new Date().toISOString().split('T')[0];
     const todayActivities = activities.filter(a => a.date.split('T')[0] === today);
 
