@@ -1,5 +1,7 @@
 import { Activity, ActivityCategory, CATEGORY_MULTIPLIERS, GamificationData } from '@/types';
 
+const TODAY = new Date().toISOString().split('T')[0];
+
 export function calculateXP(durationMinutes: number, category: ActivityCategory, streakDays: number): number {
   const hours = durationMinutes / 60;
   const categoryData = CATEGORY_MULTIPLIERS.find(c => c.category === category);
@@ -24,77 +26,39 @@ export function calculateLevel(totalXP: number): { level: number; xpInLevel: num
 }
 
 export function calculateStreak(activities: Activity[]): { streak: number; recordStreak: number; lastActivityDate: string | null } {
-  if (activities.length === 0) {
+  const todayActivities = activities.filter(a => a.date.split('T')[0] === TODAY);
+  
+  if (todayActivities.length === 0) {
     return { streak: 0, recordStreak: 0, lastActivityDate: null };
   }
 
-  const uniqueDates = [...new Set(activities.map(a => a.date.split('T')[0]))]
-    .sort()
-    .reverse();
-
-  const today = new Date().toISOString().split('T')[0];
-  const yesterday = new Date(Date.now() - 86400000).toISOString().split('T')[0];
-
-  let streak = 0;
-  let currentDate = today;
-
-  if (uniqueDates[0] !== today && uniqueDates[0] !== yesterday) {
-    return { streak: 0, recordStreak: calculateRecordStreak(uniqueDates), lastActivityDate: uniqueDates[0] };
-  }
-
-  for (let i = 0; i < uniqueDates.length; i++) {
-    if (uniqueDates[i] === currentDate) {
-      streak++;
-      const prevDate = new Date(currentDate);
-      prevDate.setDate(prevDate.getDate() - 1);
-      currentDate = prevDate.toISOString().split('T')[0];
-    } else if (i === 0 && uniqueDates[i] === yesterday) {
-      streak++;
-      const prevDate = new Date(yesterday);
-      prevDate.setDate(prevDate.getDate() - 1);
-      currentDate = prevDate.toISOString().split('T')[0];
-    } else {
-      break;
-    }
-  }
-
   return {
-    streak,
-    recordStreak: Math.max(streak, calculateRecordStreak(uniqueDates)),
-    lastActivityDate: uniqueDates[0],
+    streak: 1,
+    recordStreak: 1,
+    lastActivityDate: TODAY,
   };
 }
 
-function calculateRecordStreak(sortedDates: string[]): number {
-  if (sortedDates.length === 0) return 0;
+export function calculateGamificationData(activities: Activity[]): GamificationData {
+  const todayActivities = activities.filter(a => a.date.split('T')[0] === TODAY);
+  const yesterday = new Date(Date.now() - 86400000).toISOString().split('T')[0];
+  const yesterdayActivities = activities.filter(a => a.date.split('T')[0] === yesterday);
 
-  let record = 1;
-  let current = 1;
+  const hasToday = todayActivities.length > 0;
+  const hasYesterday = yesterdayActivities.length > 0;
 
-  for (let i = 1; i < sortedDates.length; i++) {
-    const prev = new Date(sortedDates[i - 1]);
-    const curr = new Date(sortedDates[i]);
-    const diffDays = (prev.getTime() - curr.getTime()) / 86400000;
-
-    if (diffDays === 1) {
-      current++;
-      record = Math.max(record, current);
-    } else if (diffDays > 1) {
-      current = 1;
+  let streak = 0;
+  if (hasToday) {
+    streak = 1;
+    if (hasYesterday) {
+      streak = 2;
     }
   }
 
-  return record;
-}
+  const { streak: streakResult, recordStreak, lastActivityDate } = calculateStreak(activities);
 
-export function calculateGamificationData(activities: Activity[]): GamificationData {
-  const today = new Date().toISOString().split('T')[0];
-  const todayActivities = activities.filter(a => a.date.split('T')[0] === today);
-
-  const { streak, recordStreak, lastActivityDate } = calculateStreak(activities);
-
-  const totalXP = activities.reduce((sum, a) => sum + calculateXP(a.duration, a.category, streak), 0);
-  const todayXP = todayActivities.reduce((sum, a) => sum + calculateXP(a.duration, a.category, streak), 0);
+  const totalXP = todayActivities.reduce((sum, a) => sum + calculateXP(a.duration, a.category, streak), 0);
+  const todayXP = totalXP;
 
   const { level, xpInLevel, xpForNextLevel } = calculateLevel(totalXP);
 
@@ -104,7 +68,7 @@ export function calculateGamificationData(activities: Activity[]): GamificationD
     xpInLevel,
     xpForNextLevel,
     todayXP,
-    streak,
+    streak: streakResult,
     recordStreak,
     lastActivityDate,
   };
