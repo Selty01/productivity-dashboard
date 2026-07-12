@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useCallback } from 'react';
 import Card from '@/components/ui/Card';
-import { Activity, ActivityCategory, CATEGORY_COLORS, CATEGORY_ICONS, saveCustomMapping, loadCustomMappings, categorizeActivity } from '@/types';
+import { Activity, ActivityCategory, CATEGORY_COLORS, CATEGORY_ICONS, saveCustomMapping, loadCustomMappings, categorizeActivity, getLocalDate, getLocalDateOffset, getDateFromISO } from '@/types';
 
 const ALL_CATEGORIES: ActivityCategory[] = ['Python', 'Trading', 'Training', 'Sports', 'Reading', 'Study', 'Other'];
 
@@ -71,7 +71,7 @@ export default function ActivitiesManager({ onRefresh }: ActivitiesManagerProps)
   });
 
   const groupedByDate = filtered.reduce((acc, a) => {
-    const date = a.date.split('T')[0];
+    const date = getDateFromISO(a.date);
     if (!acc[date]) acc[date] = [];
     acc[date].push(a);
     return acc;
@@ -125,8 +125,8 @@ export default function ActivitiesManager({ onRefresh }: ActivitiesManagerProps)
           <div className="space-y-6">
             {sortedDates.map(date => {
               const dateObj = new Date(date + 'T00:00:00');
-              const today = new Date().toISOString().split('T')[0];
-              const yesterday = new Date(Date.now() - 86400000).toISOString().split('T')[0];
+              const today = getLocalDate();
+              const yesterday = getLocalDateOffset(-1);
               let label = dateObj.toLocaleDateString('ru-RU', { weekday: 'long', day: 'numeric', month: 'long' });
               if (date === today) label = 'Сегодня — ' + label;
               else if (date === yesterday) label = 'Вчера — ' + label;

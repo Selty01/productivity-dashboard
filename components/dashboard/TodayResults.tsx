@@ -1,7 +1,7 @@
 'use client';
 
 import Card from '@/components/ui/Card';
-import { Activity, CATEGORY_COLORS, CATEGORY_ICONS } from '@/types';
+import { Activity, CATEGORY_COLORS, CATEGORY_ICONS, getLocalDate, getDateFromISO } from '@/types';
 import { getProductivityLabel } from '@/lib/gamification';
 
 interface TodayResultsProps {
@@ -9,8 +9,8 @@ interface TodayResultsProps {
 }
 
 export default function TodayResults({ activities }: TodayResultsProps) {
-  const today = new Date().toISOString().split('T')[0];
-  const todayActivities = activities.filter(a => a.date.split('T')[0] === today && a.category !== 'Other');
+  const today = getLocalDate();
+  const todayActivities = activities.filter(a => getDateFromISO(a.date) === today && a.category !== 'Other');
 
   const completedActivities = todayActivities.filter(a => a.completed);
 

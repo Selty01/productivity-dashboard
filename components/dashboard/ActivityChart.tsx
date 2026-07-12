@@ -3,7 +3,7 @@
 import { useMemo } from 'react';
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 import Card from '@/components/ui/Card';
-import { Activity } from '@/types';
+import { Activity, getLocalDate, getDateFromISO } from '@/types';
 
 interface ActivityChartProps {
   activities: Activity[];
@@ -14,11 +14,11 @@ export default function ActivityChart({ activities }: ActivityChartProps) {
     const last7Days = Array.from({ length: 7 }, (_, i) => {
       const date = new Date();
       date.setDate(date.getDate() - (6 - i));
-      return date.toISOString().split('T')[0];
+      return getLocalDate(date);
     });
 
     return last7Days.map(date => {
-      const dayActivities = activities.filter(a => a.date.split('T')[0] === date && a.completed);
+      const dayActivities = activities.filter(a => getDateFromISO(a.date) === date && a.completed);
       const totalMinutes = dayActivities.reduce((sum, a) => sum + a.duration, 0);
 
       return {

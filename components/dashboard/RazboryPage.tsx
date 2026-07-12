@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useCallback, useMemo } from 'react';
 import Card from '@/components/ui/Card';
+import { getLocalDate, getLocalDateOffset } from '@/types';
 
 interface Razbor {
   id: string;
@@ -72,8 +73,8 @@ export default function RazboryPage() {
 
   const sortedDates = Object.keys(groupedByDate).sort((a, b) => b.localeCompare(a));
 
-  const today = new Date().toISOString().split('T')[0];
-  const yesterday = new Date(Date.now() - 86400000).toISOString().split('T')[0];
+  const today = getLocalDate();
+  const yesterday = getLocalDateOffset(-1);
 
   const stats = useMemo(() => {
     const completed = razbory.filter(r => r.completed).length;

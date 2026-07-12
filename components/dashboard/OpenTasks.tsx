@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect, useCallback, useMemo } from 'react';
-import { CATEGORY_COLORS, CATEGORY_ICONS, categorizeActivity } from '@/types';
+import { CATEGORY_COLORS, CATEGORY_ICONS, categorizeActivity, getLocalDate, getLocalDateOffset, getDateFromISO } from '@/types';
 
 interface UnifiedTask {
   id: string;
@@ -105,7 +105,7 @@ export default function OpenTasks() {
   const groupedByDate = useMemo(() => {
     const groups: Record<string, UnifiedTask[]> = {};
     tasks.forEach(t => {
-      const date = t.date.split('T')[0];
+      const date = getDateFromISO(t.date);
       if (!groups[date]) groups[date] = [];
       groups[date].push(t);
     });
@@ -114,11 +114,11 @@ export default function OpenTasks() {
 
   const sortedDates = Object.keys(groupedByDate).sort((a, b) => b.localeCompare(a));
 
-  const today = new Date().toISOString().split('T')[0];
-  const yesterday = new Date(Date.now() - 86400000).toISOString().split('T')[0];
+  const today = getLocalDate();
+  const yesterday = getLocalDateOffset(-1);
 
   const overdue = useMemo(() => {
-    return tasks.filter(t => t.date.split('T')[0] < today);
+    return tasks.filter(t => getDateFromISO(t.date) < today);
   }, [tasks, today]);
 
   if (loading) {

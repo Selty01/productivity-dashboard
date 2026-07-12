@@ -3,7 +3,7 @@
 import { useState, useEffect, useMemo } from 'react';
 import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, Area, AreaChart } from 'recharts';
 import Card from '@/components/ui/Card';
-import { Activity, CATEGORY_COLORS, CATEGORY_ICONS, categorizeActivity, loadCustomMappings } from '@/types';
+import { Activity, CATEGORY_COLORS, CATEGORY_ICONS, categorizeActivity, loadCustomMappings, getLocalDate, getLocalDateOffset, getDateFromISO } from '@/types';
 
 const HOUR_LABELS = Array.from({ length: 16 }, (_, i) => String(i + 6));
 
@@ -88,12 +88,12 @@ export default function StatsPage() {
     load();
   }, []);
 
-  const today = new Date().toISOString().split('T')[0];
+  const today = getLocalDate();
   const now = new Date();
   const weekAgo = new Date(now.getTime() - 7 * 86400000);
 
   const todayActivities = useMemo(
-    () => activities.filter(a => a.date.split('T')[0] === today && a.completed && a.category !== 'Other'),
+    () => activities.filter(a => getDateFromISO(a.date) === today && a.completed && a.category !== 'Other'),
     [activities, today]
   );
 
@@ -107,15 +107,16 @@ export default function StatsPage() {
 
   const todayHours = todayActivities.reduce((s, a) => s + a.duration, 0) / 60;
   const weekHours = weekActivities.reduce((s, a) => s + a.duration, 0) / 60;
-  const activeDays = new Set(weekActivities.map(a => a.date.split('T')[0])).size;
+  const activeDays = new Set(weekActivities.map(a => getDateFromISO(a.date))).size;
   const avgDaily = activeDays > 0 ? weekHours / activeDays : 0;
 
   const todaySparkline = useMemo(() => {
     const byDay: number[] = [];
     for (let i = 6; i >= 0; i--) {
-      const d = new Date(now.getTime() - i * 86400000).toISOString().split('T')[0];
+      const d = new Date(now.getTime() - i * 86400000);
+      const dateStr = getLocalDate(d);
       const hrs = activities
-        .filter(a => a.date.split('T')[0] === d && a.completed && a.category !== 'Other')
+        .filter(a => getDateFromISO(a.date) === dateStr && a.completed && a.category !== 'Other')
         .reduce((s, a) => s + a.duration, 0) / 60;
       byDay.push(Math.round(hrs * 10) / 10);
     }
@@ -125,9 +126,10 @@ export default function StatsPage() {
   const weekSparkline = useMemo(() => {
     const byDay: number[] = [];
     for (let i = 6; i >= 0; i--) {
-      const d = new Date(now.getTime() - i * 86400000).toISOString().split('T')[0];
+      const d = new Date(now.getTime() - i * 86400000);
+      const dateStr = getLocalDate(d);
       const hrs = activities
-        .filter(a => a.date.split('T')[0] === d && a.completed && a.category !== 'Other')
+        .filter(a => getDateFromISO(a.date) === dateStr && a.completed && a.category !== 'Other')
         .reduce((s, a) => s + a.duration, 0) / 60;
       byDay.push(Math.round(hrs * 10) / 10);
     }
@@ -137,9 +139,10 @@ export default function StatsPage() {
   const avgSparkline = useMemo(() => {
     const byDay: number[] = [];
     for (let i = 13; i >= 0; i--) {
-      const d = new Date(now.getTime() - i * 86400000).toISOString().split('T')[0];
+      const d = new Date(now.getTime() - i * 86400000);
+      const dateStr = getLocalDate(d);
       const hrs = activities
-        .filter(a => a.date.split('T')[0] === d && a.completed && a.category !== 'Other')
+        .filter(a => getDateFromISO(a.date) === dateStr && a.completed && a.category !== 'Other')
         .reduce((s, a) => s + a.duration, 0) / 60;
       byDay.push(Math.round(hrs * 10) / 10);
     }

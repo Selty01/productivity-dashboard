@@ -1,5 +1,20 @@
 export type ActivityCategory = 'Python' | 'Trading' | 'Training' | 'Sports' | 'Reading' | 'Study' | 'Other';
 
+export function getLocalDate(date?: Date): string {
+  const d = date || new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+
+export function getLocalDateOffset(daysOffset: number): string {
+  const d = new Date();
+  d.setDate(d.getDate() + daysOffset);
+  return getLocalDate(d);
+}
+
+export function getDateFromISO(isoString: string): string {
+  return isoString.split('T')[0];
+}
+
 export interface Activity {
   id: string;
   name: string;
