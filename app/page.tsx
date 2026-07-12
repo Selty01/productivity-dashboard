@@ -7,13 +7,15 @@ import TodayResults from '@/components/dashboard/TodayResults';
 import WeeklyGoals from '@/components/dashboard/WeeklyGoals';
 import ActivityChart from '@/components/dashboard/ActivityChart';
 import TimerWidget from '@/components/timer/TimerWidget';
-import { GamificationData, Activity } from '@/types';
+import CategoryPicker from '@/components/ui/CategoryPicker';
+import { GamificationData, Activity, ActivityCategory, categorizeActivity, saveCustomMapping } from '@/types';
 
 export default function Home() {
   const [gamification, setGamification] = useState<GamificationData | null>(null);
   const [activities, setActivities] = useState<Activity[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [pendingActivity, setPendingActivity] = useState<Activity | null>(null);
 
   const fetchData = useCallback(async () => {
     try {
@@ -33,7 +35,25 @@ export default function Home() {
       const activitiesData = await activitiesRes.json();
 
       setGamification(statsData.gamification);
-      setActivities(activitiesData);
+
+      const processedActivities = activitiesData.map((a: Activity) => {
+        if (a.category === 'Other') {
+          const knownCategory = categorizeActivity(a.name);
+          if (knownCategory && knownCategory !== 'Other') {
+            return { ...a, category: knownCategory };
+          }
+        }
+        return a;
+      });
+
+      setActivities(processedActivities);
+
+      const uncategorized = processedActivities.find(
+        (a: Activity) => a.category === 'Other' && !localStorage.getItem('category_mappings')
+      );
+      if (uncategorized) {
+        setPendingActivity(uncategorized);
+      }
     } catch (err) {
       console.error('Failed to fetch data:', err);
       setError('Ошибка загрузки данных. Проверьте настройки Notion API.');
@@ -45,6 +65,22 @@ export default function Home() {
   useEffect(() => {
     fetchData();
   }, [fetchData]);
+
+  const handleCategorySelected = (category: ActivityCategory) => {
+    if (pendingActivity) {
+      saveCustomMapping(pendingActivity.name, category);
+      setActivities(prev =>
+        prev.map(a =>
+          a.id === pendingActivity.id ? { ...a, category } : a
+        )
+      );
+      setPendingActivity(null);
+    }
+  };
+
+  const handleSkipCategory = () => {
+    setPendingActivity(null);
+  };
 
   if (loading) {
     return (
@@ -117,6 +153,14 @@ export default function Home() {
           </div>
         </div>
       </div>
+
+      {pendingActivity && (
+        <CategoryPicker
+          activityName={pendingActivity.name}
+          onCategorySelected={handleCategorySelected}
+          onSkip={handleSkipCategory}
+        />
+      )}
     </div>
   );
 }

@@ -6,7 +6,7 @@ export interface Activity {
   date: string;
   endDate?: string;
   category: ActivityCategory;
-  duration: number; // in minutes
+  duration: number;
   status: 'Not started' | 'In progress' | 'Done';
   completed: boolean;
 }
@@ -15,7 +15,7 @@ export interface TimerState {
   isRunning: boolean;
   category: ActivityCategory;
   startTime: number | null;
-  elapsed: number; // in seconds
+  elapsed: number;
 }
 
 export interface GamificationData {
@@ -78,24 +78,48 @@ export const CATEGORY_ICONS: Record<ActivityCategory, string> = {
   Other: '📌',
 };
 
-export function categorizeActivity(name: string): ActivityCategory {
+const CATEGORY_KEYWORDS: Record<ActivityCategory, string[]> = {
+  Python: ['python', 'код', 'програм', 'разработк', 'coding', 'dev'],
+  Trading: ['trading', 'трейдинг', 'разбор', 'позици', 'geek', 'market', 'аналитик', 'график'],
+  Training: ['трениров', 'трен', 'training', 'workout', 'фитнес', 'gym', 'силов'],
+  Sports: ['спорт', 'зал', 'бег', 'sport', 'football', 'футбол', 'баскетбол', 'плаван'],
+  Reading: ['курс', 'изуч', 'книг', 'чтен', 'reading', 'learn', 'урок', 'лекц'],
+  Study: ['репетитор', 'д/з', 'домашк', 'информатик', 'математик', 'учеб', 'школ', 'exam', 'экзамен'],
+  Other: [],
+};
+
+export function loadCustomMappings(): Record<string, ActivityCategory> {
+  if (typeof window === 'undefined') return {};
+  try {
+    const stored = localStorage.getItem('category_mappings');
+    return stored ? JSON.parse(stored) : {};
+  } catch {
+    return {};
+  }
+}
+
+export function saveCustomMapping(name: string, category: ActivityCategory): void {
+  const mappings = loadCustomMappings();
+  mappings[name.toLowerCase()] = category;
+  localStorage.setItem('category_mappings', JSON.stringify(mappings));
+}
+
+export function categorizeActivity(name: string): ActivityCategory | null {
   const lower = name.toLowerCase();
+  const customMappings = loadCustomMappings();
 
-  if (lower.includes('python') || lower.includes('код') || lower.includes('програм')) {
-    return 'Python';
-  }
-  if (lower.includes('трениров') || lower.includes('спорт') || lower.includes('зал') || lower.includes('бег')) {
-    return 'Sports';
-  }
-  if (lower.includes('репетитор') || lower.includes('д/з') || lower.includes('домашк') || lower.includes('информатик') || lower.includes('математик') || lower.includes('учеб') || lower.includes('школ')) {
-    return 'Study';
-  }
-  if (lower.includes('geek') || lower.includes('курс') || lower.includes('изуч') || lower.includes('книг') || lower.includes('чтен')) {
-    return 'Reading';
-  }
-  if (lower.includes('разбор') || lower.includes('позици') || lower.includes('трейдинг')) {
-    return 'Trading';
+  if (customMappings[lower]) {
+    return customMappings[lower];
   }
 
-  return 'Other';
+  for (const [category, keywords] of Object.entries(CATEGORY_KEYWORDS)) {
+    if (category === 'Other') continue;
+    for (const keyword of keywords) {
+      if (lower.includes(keyword)) {
+        return category as ActivityCategory;
+      }
+    }
+  }
+
+  return null;
 }
