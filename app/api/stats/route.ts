@@ -3,19 +3,19 @@ import { fetchActivities } from '@/lib/notion';
 import { calculateGamificationData, calculateWeeklyStats } from '@/lib/gamification';
 
 export async function GET() {
-  const activities = await fetchActivities();
+  try {
+    const activities = await fetchActivities();
+    const today = new Date().toISOString().split('T')[0];
+    const todayActivities = activities.filter(a => a.date.split('T')[0] === today);
 
-  const gamification = calculateGamificationData(activities);
-  const weeklyStats = calculateWeeklyStats(activities);
+    const gamification = calculateGamificationData(todayActivities);
+    const weeklyStats = calculateWeeklyStats(todayActivities);
 
-  const today = new Date().toISOString().split('T')[0];
-  const todayActivities = activities.filter(
-    a => a.date.split('T')[0] === today
-  );
-
-  return NextResponse.json({
-    gamification,
-    weeklyStats,
-    todayActivities,
-  });
+    return NextResponse.json({ gamification, weeklyStats });
+  } catch (error) {
+    return NextResponse.json(
+      { error: 'Failed to fetch stats' },
+      { status: 500 }
+    );
+  }
 }
