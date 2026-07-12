@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Productivity Dashboard",
-  description: "Personal productivity dashboard with gamification",
+  description: "Personal productivity dashboard with gamification and Notion",
 };
 
 export default function RootLayout({
